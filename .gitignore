@@ -1,0 +1,23 @@
+# Swift / SwiftPM
+.build/
+.swiftpm/
+
+# Xcode (el .xcodeproj lo genera XcodeGen desde iOS/project.yml)
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+*.xcresult
+
+# Secretos y configuración local
+.env
+*.p8
+*.p12
+*.mobileprovision
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

@@ -1,0 +1,7 @@
+{
+  "swift.searchSubfoldersForPackages": true,
+  "files.exclude": {
+    "**/.build": true,
+    "**/.swiftpm": true
+  }
+}

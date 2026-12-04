@@ -1,0 +1,5 @@
+#include "Shared.xcconfig"
+
+// En xcconfig "//" inicia un comentario: por eso se escribe "http:/$()/".
+// Simulador: localhost. iPhone físico: la IP de tu Mac en la red local (p. ej. 192.168.1.20).
+API_BASE_URL = http:/$()/localhost:8080

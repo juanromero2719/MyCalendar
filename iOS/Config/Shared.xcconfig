@@ -1,0 +1,10 @@
+// Valores compartidos. Cámbialos antes de compilar en tu iPhone.
+
+// Bundle id único (debe coincidir con APPLE_BUNDLE_ID del servidor).
+APP_BUNDLE_ID = com.example.mycalendar
+
+// Tu Team ID de Apple Developer (Xcode > Settings > Accounts). Vacío = elegirlo en Xcode.
+DEVELOPMENT_TEAM =
+
+// "Application (client) ID" de Microsoft Entra. Redirect URI a registrar: msauth.<APP_BUNDLE_ID>://auth
+MICROSOFT_CLIENT_ID = 00000000-0000-0000-0000-000000000000

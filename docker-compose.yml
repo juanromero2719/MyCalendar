@@ -1,0 +1,45 @@
+# Entorno local: PostgreSQL + API.
+#   cp .env.example .env
+#   docker compose up -d --build
+#   curl http://localhost:8080/health
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-mycalendar}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+      POSTGRES_DB: ${DB_NAME:-mycalendar}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  server:
+    build:
+      context: .
+      dockerfile: Server/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: ${DB_USER:-mycalendar}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-mycalendar}
+      APPLE_BUNDLE_ID: ${APPLE_BUNDLE_ID:?Define APPLE_BUNDLE_ID en .env}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:?Define MICROSOFT_CLIENT_ID en .env}
+      SESSION_DAYS: ${SESSION_DAYS:-60}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      # Si el 8080 de tu equipo está ocupado, define API_PORT en .env (p. ej. 8081).
+      - "${API_PORT:-8080}:8080"
+
+volumes:
+  pgdata:
